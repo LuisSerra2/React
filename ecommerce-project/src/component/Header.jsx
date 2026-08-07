@@ -7,8 +7,8 @@ export function Header() {
       <div className="header">
         <div className="left-section">
           <Link to="/" className="header-link">
-            <img className="logo" src="Images/logo-white.png" />
-            <img className="mobile-logo" src="Images/mobile-logo-white.png" />
+            <img className="logo" src="images/logo-white.png" />
+            <img className="mobile-logo" src="images/mobile-logo-white.png" />
           </Link>
         </div>
 
@@ -16,7 +16,7 @@ export function Header() {
           <input className="search-bar" type="text" placeholder="Search" />
 
           <button className="search-button">
-            <img className="search-icon" src="Images/icons/search-icon.png" />
+            <img className="search-icon" src="images/icons/search-icon.png" />
           </button>
         </div>
 
@@ -26,7 +26,7 @@ export function Header() {
           </Link>
 
           <Link className="cart-link header-link" to="/checkout">
-            <img className="cart-icon" src="Images/icons/cart-icon.png" />
+            <img className="cart-icon" src="images/icons/cart-icon.png" />
             <div className="cart-quantity">3</div>
             <div className="cart-text">Cart</div>
           </Link>
