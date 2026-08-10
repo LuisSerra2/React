@@ -1,0 +1,94 @@
+.tasks-container
+{
+  background-color: rgba(90, 0, 0, 0.342);
+  border: 3px solid rgba(255, 255, 255, 0.384);
+  height: 700px;
+  border-radius: 10px;
+  padding: 12px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  overflow: scroll;
+  scrollbar-width: none;
+}
+
+.task
+{
+  position: relative;
+  background-color: brown;
+  height: 100px;
+  border-radius: 10px;
+  border: 3px solid rgba(255, 255, 255, 0.39);
+  padding: 12px 15px;
+  color: white;
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.task-title
+{
+  background-color: rgb(102, 0, 0);
+  width: 450px;
+  border-radius: 10px;
+  padding: 12px 15px;
+}
+
+.task-info-container
+{
+  width: 80%;
+  border-radius: 10px;
+  margin-top: 20px;
+  padding: 12px 15px;
+  display: flex;
+  flex-direction: row;
+  gap: 150px;
+}
+
+.task-edit
+{
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  color: white;
+  font-weight: bold;
+  font-size: 16px;
+  transition: transform .1s;
+}
+
+.task-edit:hover
+{
+  transform: scale(1.1);
+}
+
+.task-perfil
+{
+  position: absolute;
+  background-color: white;
+  width: 50px;
+  height: 50px;
+  border-radius: 25px;
+  right: 10px;
+  bottom: 10px;
+}
+
+.task-delete
+{
+  position: absolute;
+  background-color: transparent;
+  border-color: transparent;
+  width: 25px;
+  height: 25px;
+  border-radius: 25px;
+  right: 10px;
+  top: 5px;
+  cursor: pointer;
+  transition: transform .1s;
+  color: white;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.task-delete:hover
+{
+  transform: scale(1.1);
+}

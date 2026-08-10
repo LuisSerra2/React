@@ -1,0 +1,114 @@
+.add-container
+{
+  position: absolute;
+  background-color: rgba(90, 0, 0, 0.342);
+  border: 3px solid rgba(255, 255, 255, 0.384);
+  width: 400px;
+  height: 500px;
+  transform: translate(700px, 200px);
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  overflow: scroll;
+  scrollbar-width: none;
+  color: white;
+}
+
+.add-title
+{
+  background-color: rgba(90, 0, 0, 0.342);
+  border: 3px solid rgba(255, 255, 255, 0.384);
+  border-radius: 10px;
+  padding: 10px 12px;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.add-description
+{
+  background-color: rgba(90, 0, 0, 0.342);
+  border: 3px solid rgba(255, 255, 255, 0.384);
+  border-radius: 10px;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  padding: 10px 12px;
+  height: 150px;
+  overflow: scroll;
+  scrollbar-width: none;
+  resize: none;
+  overflow-wrap: break-word;
+  box-sizing: border-box;
+}
+
+.add-status-dropdown-container
+{
+  height: 50px;
+}
+
+.add-status-dropdown
+{
+  background-color: rgba(90, 0, 0, 0.342);
+  border: 3px solid rgba(255, 255, 255, 0.384);
+  border-radius: 10px;
+  height: 100%;
+  width: 100%;
+  color: white;
+  font-size: 24px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color .2s;
+}
+
+.add-status-dropdown:hover
+{
+  background-color: rgb(126, 0, 0);
+}
+
+.add-status-dropdown.active
+{
+  background-color: rgb(126, 0, 0);
+  border-radius: 10px 10px 0px 0px;
+}
+
+.dropdown-container{
+  display: none;
+}
+
+.dropdown-container.active
+{
+  background-color: rgba(90, 0, 0, 0.342);
+  border: 3px solid rgba(255, 255, 255, 0.384);
+  border-top: transparent;
+  border-radius: 0px 0px 10px 10px;
+  height: 150px;
+  display: flex;
+  flex-direction: column;
+}
+
+
+.status
+{
+  background-color: rgba(90, 0, 0, 0.342);
+  border: 2px solid rgba(255, 255, 255, 0.384);
+  height: 100%;
+  width: 100%;
+  color: white;
+  font-size: 24px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color .2s;
+}
+
+.status.none
+{
+  border-top: none;
+}
+
+.status:hover
+{
+  background-color: rgb(126, 0, 0);
+}
