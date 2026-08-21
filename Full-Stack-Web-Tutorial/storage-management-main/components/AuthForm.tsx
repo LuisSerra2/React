@@ -9,13 +9,7 @@ import { toast } from "sonner";
 import * as z from "zod";
 
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import {
   Field,
   FieldError,
@@ -23,6 +17,8 @@ import {
   FieldLabel,
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
+import { createAccount } from "@/lib/actions/user.actions";
+import OtpModal from "./OTPModal";
 
 type FormType = "sign-in" | "sign-up";
 
@@ -43,6 +39,7 @@ const authFormSchema = (formType: FormType) => {
 const AuthForm = ({ type }: { type: FormType }) => {
   const [isLoading, setIsLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
+  const [accountId, setAccountId] = useState(null);
 
   const formSchema = authFormSchema(type);
 
@@ -54,30 +51,21 @@ const AuthForm = ({ type }: { type: FormType }) => {
     },
   });
 
-  const onSubmit = async (data: z.infer<typeof formSchema>) => {
-    console.log(data);
-
+  const onSubmit = async (values: z.infer<typeof formSchema>) => {
     setIsLoading(true);
     setErrorMessage("");
 
     try {
-      toast("You submitted the following values:", {
-        description: (
-          <pre className="mt-2 w-[320px] overflow-x-auto rounded-md bg-gray-900 p-4 text-gray-100">
-            <code>{JSON.stringify(data, null, 2)}</code>
-          </pre>
-        ),
-        position: "bottom-right",
-        classNames: {
-          content: "flex flex-col gap-2",
-        },
-        style: {
-          "--border-radius": "calc(var(--radius) + 4px)",
-        } as React.CSSProperties,
+      const user = await createAccount({
+        fullname: values.fullName || "",
+        email: values.email,
       });
+
+      setAccountId(user.accountId);
     } catch (error) {
-      console.error("Submit error:", error);
-      setErrorMessage("Something went wrong. Please try again.");
+      console.error(error);
+      setErrorMessage("There's an error. Please try again");
+      toast.error("Failed to create account");
     } finally {
       setIsLoading(false);
     }
@@ -207,6 +195,10 @@ const AuthForm = ({ type }: { type: FormType }) => {
             </Link>
           </div>
         </form>
+
+        {accountId && (
+          <OtpModal email={form.getValues("email")} accountId={accountId} />
+        )}
       </CardContent>
     </Card>
   );
